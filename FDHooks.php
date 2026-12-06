@@ -10,6 +10,9 @@
 
 use MediaWiki\MediaWikiServices;
 use MediaWiki\Title\Title;
+use Wikimedia\Parsoid\Utils\ContentUtils;
+use Wikimedia\Parsoid\Utils\DOMCompat;
+use Wikimedia\Parsoid\Utils\DOMUtils;
 
 class FDHooks {
 
@@ -147,6 +150,51 @@ class FDHooks {
 		// The class of $target can be either Title or TitleValue.
 		$title = Title::newFromLinkTarget( $target );
 		$attribs['href'] = $title->getLinkURL( [ 'action' => 'editdiagram', 'redlink' => '1' ] );
+	}
+
+	public static function linkToEditDiagramActionParsoid( $parserOutput, &$text, &$options ): void {
+		global $wgFlexDiagramsEnabledFormats;
+
+		if ( !str_contains( $text, 'mw:WikiLink' ) ) {
+			// Only run this if Parsoid was used (and the text contains links).
+			return;
+		}
+
+		$fragment = DOMUtils::parseHTMLToFragment( DOMCompat::newDocument( true ), $text );
+		$changed = false;
+		foreach ( DOMCompat::querySelectorAll( $fragment, 'a[rel~="mw:WikiLink"]' ) as $link ) {
+			if ( !DOMCompat::getClassList( $link )->contains( 'new' ) ) {
+				// Broken/red links only.
+				continue;
+			}
+
+			$href = $link->getAttribute( 'href' );
+			if ( $href == '' || !str_starts_with( $href, './' ) ) {
+				continue;
+			}
+
+			// Extract "A" from "./A?B#C" or "./A#B?C".
+			$path = explode( '?', explode( '#', substr( $href, 2 ), 2 )[0], 2 )[0];
+			$target = Title::newFromText( rawurldecode( $path ) );
+			if ( $target === null ) {
+				continue;
+			}
+
+			$namespace = $target->getNamespace();
+			if ( !in_array( $namespace, $wgFlexDiagramsEnabledFormats ) ) {
+				continue;
+			}
+
+			// If we're still here, it's a link to a nonexistent diagram page -
+			// change "action=edit" to "action=editdiagram".
+			$newURL = preg_replace( '/([?&])action=edit(?=&|#|$)/', '$1action=editdiagram', $href );
+			$link->setAttribute( 'href', $newURL );
+			$changed = true;
+		}
+
+		if ( $changed ) {
+			$text = ContentUtils::toXML( $fragment, [ 'innerXML' => true ] );
+		}
 	}
 
 }

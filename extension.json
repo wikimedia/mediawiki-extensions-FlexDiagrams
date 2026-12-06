@@ -246,7 +246,8 @@
 		"CanonicalNamespaces": "FDHooks::registerNamespaces",
 		"ArticleRevisionViewCustom": "FDHooks::displayIncomingLinks",
 		"ParserAfterTidy": "FDHooks::disableParserCache",
-		"HtmlPageLinkRendererEnd": "FDHooks::linkToEditDiagramAction"
+		"HtmlPageLinkRendererEnd": "FDHooks::linkToEditDiagramAction",
+		"ParserOutputPostCacheTransform": "FDHooks::linkToEditDiagramActionParsoid"
 	},
 	"config": {
 		"FlexDiagramsEnabledFormats": {
