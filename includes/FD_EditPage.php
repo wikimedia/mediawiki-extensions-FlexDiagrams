@@ -30,7 +30,13 @@ class FDEditPage extends EditPage {
 		$out = $this->getContext()->getOutput();
 		$out->enableOOUI();
 		$request = $this->getContext()->getRequest();
-		$this->importFormData( $request );
+		// SimpleAntiSpamConstraint was removed in MW 1.47, close to the importFormData() change.
+		if ( class_exists( 'MediaWiki\EditPage\Constraint\SimpleAntiSpamConstraint' ) ) {
+			// @phan-suppress-next-line PhanParamTooMany
+			$this->importFormData( $request );
+		} else {
+			$this->importFormData();
+		}
 		$this->showStandardInputs();
 	}
 }
