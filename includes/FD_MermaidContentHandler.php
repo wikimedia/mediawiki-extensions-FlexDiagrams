@@ -3,7 +3,7 @@
  * Content handler for Mermaid diagrams.
  */
 
-class FDMermaidContentHandler extends TextContentHandler {
+class FDMermaidContentHandler extends FDDiagramContentHandler {
 
 	/**
 	 * @param int $modelId
