@@ -1,10 +1,25 @@
 {
 	"@metadata": {
 		"authors": [
-			"Saraiki"
+			"Saraiki",
+			"Tauqeerkhansurani"
 		]
 	},
+	"flexdiagrams-desc": "خاکیاں دی سدھار اتے بݨاوݨ",
+	"editdiagram": "خاکہ سدھارو",
+	"flexdiagrams-edit-title": "خاکہ سدھارو: $1",
+	"flexdiagrams-creatediagram": "خاکہ بݨاؤ",
+	"flexdiagrams-viewdiagram": "خاکہ ݙیکھو",
+	"flexdiagrams-linkingpages": "اے صفحے ایں خاکے نال جڑے ہن: $1",
+	"flexdiagrams-edit-code": "کوڈ:",
+	"flexdiagrams-edit-preview": "پیش ݙیکھݨ:",
+	"flexdiagrams-embedding-unsupported": "خاکے آلے صفحے جڑے کائنی ونڄ سڳدے۔",
+	"flexdiagrams-gantt-zoomlevel": "زوم درجہ:",
+	"flexdiagrams-gantt-hours": "گھنٹے",
 	"flexdiagrams-gantt-days": "ݙیہاڑے",
 	"flexdiagrams-gantt-weeks": "ہفتے",
-	"flexdiagrams-gantt-months": "مہینے"
+	"flexdiagrams-gantt-months": "مہینے",
+	"flexdiagrams-gantt-years": "سال",
+	"flexdiagrams-editor-fullscreen": "پوری سکرین وچ ونڄو",
+	"flexdiagrams-editor-exit-fullscreen": "پوری سکرین توں نکلو"
 }
